@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Trắc nghiệm sự thật — Bạn là...</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --bg-outer:#dfd6cf;
+  --bg-card:#f6f4ef;
+  --bg-yes:#9cc393;
+  --bg-yes-hover:#8bb681;
+  --text-main:#2d332c;
+  --text-muted:#7b8078;
+  --accent-red:#d4382c;
+  --shadow-card:0 22px 50px -15px rgba(45,38,32,.14),0 4px 14px -4px rgba(45,38,32,.06);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{
+  min-height:100dvh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  background:radial-gradient(circle at 50% 35%,#e8e1db 0%,var(--bg-outer) 100%);
+  font-family:'Be Vietnam Pro',sans-serif;
+  color:var(--text-main);
+  padding:20px 16px;
+  overflow-x:hidden;
+  position:relative;
+}
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  opacity:.25;
+  background-image:radial-gradient(rgba(60,50,40,.12) 1px,transparent 0);
+  background-size:18px 18px;
+  z-index:0;
+}
+.wrapper{
+  position:relative;
+  z-index:2;
+  width:100%;
+  max-width:440px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:18px;
+}
+.top-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  padding:7px 16px;
+  border-radius:999px;
+  border:1px solid rgba(180,125,118,.42);
+  background:rgba(246,244,239,.72);
+  font-size:10.5px;
+  font-weight:700;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:#8c6660;
+  user-select:none;
+}
+.top-badge svg{
+  width:12px;
+  height:12px;
+  stroke:var(--accent-red);
+  fill:rgba(212,56,44,.15);
+}
+.card{
+  width:100%;
+  min-height:400px;
+  background-color:var(--bg-card);
+  border-radius:26px;
+  padding:38px 28px 34px;
+  box-shadow:var(--shadow-card);
+  border:1px solid rgba(255,255,255,.7);
+  position:relative;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+.screen{
+  display:none;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+  animation:fadeSlideIn .38s ease forwards;
+}
+.screen.active{display:flex}
+@keyframes fadeSlideIn{
+  from{opacity:0;transform:translateY(10px) scale(.98)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+.eyebrow{
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--text-muted);
+  margin-bottom:12px;
+}
+.headline{
+  font-family:'Playfair Display',Georgia,serif;
+  font-size:clamp(34px,8.5vw,44px);
+  font-weight:600;
+  line-height:1.15;
+  color:var(--text-main);
+}
+.headline .accent{
+  color:var(--accent-red);
+  font-style:italic;
+}
+.subtext{
+  margin-top:14px;
+  font-size:14px;
+  color:var(--text-muted);
+  min-height:22px;
+  line-height:1.45;
+}
+.flower-wrap{
+  margin:22px 0 26px;
+  width:116px;
+  height:120px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.flower-svg{
+  width:100%;
+  height:100%;
+  overflow:visible;
+  animation:gentleSway 5s ease-in-out infinite;
+  transform-origin:50% 90%;
+}
+@keyframes gentleSway{
+  0%,100%{transform:rotate(-2deg)}
+  50%{transform:rotate(2.4deg)}
+}
+.actions-row{
+  width:100%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:14px;
+  position:relative;
+  min-height:64px;
+  margin-top:6px;
+}
+.btn-dog{
+  min-width:130px;
+  height:52px;
+  padding:0 22px;
+  border:none;
+  border-radius:16px;
+  background-color:var(--bg-yes);
+  color:#1c291b;
+  font-family:inherit;
+  font-size:15.5px;
+  font-weight:700;
+  cursor:pointer;
+  box-shadow:0 8px 20px -4px rgba(114,158,104,.48);
+  transition:transform .28s cubic-bezier(.34,1.56,.64,1),background-color .2s ease;
+  z-index:5;
+  white-space:nowrap;
+}
+.btn-dog:hover{
+  background-color:var(--bg-yes-hover);
+}
+.btn-human{
+  height:48px;
+  padding:0 20px;
+  border-radius:14px;
+  border:1.5px solid rgba(212,56,44,.22);
+  background-color:#f3ece7;
+  color:var(--accent-red);
+  font-family:inherit;
+  font-size:14.5px;
+  font-weight:600;
+  cursor:pointer;
+  user-select:none;
+  transition:left .26s cubic-bezier(.34,1.56,.64,1),top .26s cubic-bezier(.34,1.56,.64,1);
+  z-index:20;
+  white-space:nowrap;
+}
+.btn-human.escaped{
+  position:absolute;
+  box-shadow:0 10px 22px rgba(45,38,32,.14);
+}
+.meme-frame{
+  width:100%;
+  max-width:300px;
+  margin:18px 0 16px;
+  border-radius:18px;
+  overflow:hidden;
+  border:3px solid #fff;
+  background:#fff;
+  box-shadow:0 14px 30px -10px rgba(45,38,32,.22);
+  animation:popMeme .45s cubic-bezier(.34,1.56,.64,1) forwards;
+}
+@keyframes popMeme{
+  0%{opacity:0;transform:scale(.78) rotate(-2deg)}
+  100%{opacity:1;transform:scale(1) rotate(0deg)}
+}
+.meme-frame img{
+  width:100%;
+  height:auto;
+  display:block;
+  object-fit:cover;
+}
+.meme-fallback{
+  padding:28px 18px;
+  background:linear-gradient(135deg,#fff8f5,#f2ede6);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:10px;
+}
+.meme-fallback-emoji{font-size:54px}
+.meme-fallback-caption{
+  background:#fff;
+  color:#111;
+  font-size:21px;
+  font-weight:800;
+  padding:10px 18px;
+  border-radius:14px;
+  box-shadow:0 4px 12px rgba(0,0,0,.08);
+}
+.dodge-stat{
+  font-size:13px;
+  color:var(--text-muted);
+  margin-bottom:16px;
+  line-height:1.4;
+}
+.btn-retry{
+  height:42px;
+  padding:0 22px;
+  border-radius:999px;
+  border:1px solid rgba(45,51,44,.16);
+  background:#fff;
+  color:var(--text-main);
+  font-family:inherit;
+  font-size:13.5px;
+  font-weight:600;
+  cursor:pointer;
+  box-shadow:0 4px 12px rgba(45,38,32,.06);
+  transition:background-color .2s ease;
+}
+.btn-retry:hover{
+  background:#eceae3;
+}
+.floating-emoji{
+  position:fixed;
+  font-size:26px;
+  pointer-events:none;
+  z-index:999;
+  animation:floatUp 1.8s ease forwards;
+}
+@keyframes floatUp{
+  0%{opacity:0;transform:translateY(12px) scale(.4)}
+  20%{opacity:1;transform:translateY(-15px) scale(1.15)}
+  100%{opacity:0;transform:translateY(-180px) scale(.85)}
+}
+</style>
+</head>
+<body>
+<div class="wrapper">
+  <div class="top-badge">
+    <svg viewBox="0 0 24 24" stroke-width="2"><path d="M12 7.5a4.5 4.5 0 1 1 4.5 4.5M12 7.5A4.5 4.5 0 1 0 7.5 12M12 7.5V9m-4.5 3a4.5 4.5 0 1 0 4.5 4.5M7.5 12H9m7.5 0a4.5 4.5 0 1 1-4.5 4.5m4.5-4.5H15m-3 4.5V15"/><circle cx="12" cy="12" r="2.2"/></svg>
+    <span>TRẮC NGHIỆM SỰ THẬT</span>
+  </div>
+
+  <main class="card" id="mainCard">
+    <section class="screen active" id="screenAsk">
+      <div class="eyebrow">HÃY CHỌN THẬT LÒNG NHÉ</div>
+      <h1 class="headline">Bạn <span class="accent">là...</span></h1>
+      <p class="subtext" id="teaseText">Bấm chọn một trong hai đáp án bên dưới nào 👇</p>
+
+      <div class="flower-wrap">
+        <svg class="flower-svg" viewBox="0 0 140 145" fill="none">
+          <path d="M72 78 C71 98, 70 118, 69 138" stroke="#6f7a68" stroke-width="1.35" stroke-linecap="round"/>
+          <path d="M70 112 C84 108, 96 98, 94 89 C92 81, 79 86, 70 112 Z" fill="#c7d5be" fill-opacity=".78" stroke="#6f7a68" stroke-width="1.15"/>
+          <path d="M68 65 C55 44, 62 20, 74 22 C86 24, 83 49, 68 65 Z" fill="#e5b3a8" fill-opacity=".62" stroke="#8f6760" stroke-width="1.15"/>
+          <path d="M72 67 C91 54, 116 61, 114 73 C112 85, 87 82, 72 67 Z" fill="#e5b3a8" fill-opacity=".62" stroke="#8f6760" stroke-width="1.15"/>
+          <path d="M70 71 C86 89, 83 115, 71 115 C59 115, 57 89, 70 71 Z" fill="#e5b3a8" fill-opacity=".62" stroke="#8f6760" stroke-width="1.15"/>
+          <path d="M66 69 C50 85, 25 81, 26 69 C27 57, 52 56, 66 69 Z" fill="#e5b3a8" fill-opacity=".62" stroke="#8f6760" stroke-width="1.15"/>
+          <path d="M66 65 C46 54, 41 29, 52 24 C63 19, 72 44, 66 65 Z" fill="#e5b3a8" fill-opacity=".62" stroke="#8f6760" stroke-width="1.15"/>
+          <circle cx="69" cy="68" r="2.6" fill="#9c5e54" fill-opacity=".7"/>
+        </svg>
+      </div>
+
+      <div class="actions-row" id="actionsRow">
+        <button type="button" class="btn-dog" id="btnDog">🐶 Là chó</button>
+        <button type="button" class="btn-human" id="btnHuman">🧑 Là người</button>
+      </div>
+    </section>
+
+    <section class="screen" id="screenMeme">
+      <div class="eyebrow">CHÂN TƯỚNG ĐÃ RÕ</div>
+      <h1 class="headline">Ồ thì ra <span class="accent">là vậy!</span></h1>
+
+      <div class="meme-frame" id="memeContainer">
+        <img src="meme.jpg" alt="Ồ thì ra là như vậy" onerror="showMemeFallback()" />
+      </div>
+
+      <p class="dodge-stat" id="dodgeStatText">Tự giác nhận ngay từ đầu, ngoan lắm 🐶✨</p>
+      <button type="button" class="btn-retry" id="btnRetry">Chơi lại từ đầu ↺</button>
+    </section>
+  </main>
+</div>
+
+<script>
+const mainCard=document.getElementById("mainCard"),screenAsk=document.getElementById("screenAsk"),screenMeme=document.getElementById("screenMeme"),actionsRow=document.getElementById("actionsRow"),btnDog=document.getElementById("btnDog"),btnHuman=document.getElementById("btnHuman"),teaseText=document.getElementById("teaseText"),dodgeStatText=document.getElementById("dodgeStatText"),btnRetry=document.getElementById("btnRetry");
+let dodgeCount=0;
+const teaseMessages=[
+  "Bấm chọn một trong hai đáp án bên dưới nào 👇",
+  "Ủa định bấm 'Là người' hả? Không dễ đâu nha 😜",
+  "Trượt rồi! Nút 'Là chó' đang to lên kìa 👀",
+  "Đừng chối bỏ bản thân nữa, bấm nút xanh đi!",
+  "Nhanh tay phết, nhưng vẫn không bắt được đâu~",
+  "Nút 'Là chó' to gần kín màn hình rồi kìa 🐶",
+  "Thôi chấp nhận sự thật đi bạn ơi 😂"
+];
+
+function dodgeHumanButton(e){
+  if(e)e.preventDefault();
+  dodgeCount++;
+  const cardRect=mainCard.getBoundingClientRect(),btnRect=btnHuman.getBoundingClientRect();
+  if(!btnHuman.classList.contains("escaped")){
+    btnHuman.style.width=btnRect.width+"px";
+    btnHuman.style.left=(btnRect.left-cardRect.left)+"px";
+    btnHuman.style.top=(btnRect.top-cardRect.top)+"px";
+    mainCard.appendChild(btnHuman);
+    btnHuman.classList.add("escaped");
+  }
+  const pad=18,maxX=cardRect.width-btnHuman.offsetWidth-pad,maxY=cardRect.height-btnHuman.offsetHeight-pad;
+  const curX=parseFloat(btnHuman.style.left)||0,curY=parseFloat(btnHuman.style.top)||0;
+  let nextX,nextY,tries=0;
+  do{
+    nextX=pad+Math.random()*Math.max(20,maxX-pad);
+    nextY=65+Math.random()*Math.max(20,maxY-65);
+    tries++;
+  }while(Math.hypot(nextX-curX,nextY-curY)<95&&tries<15);
+  btnHuman.style.left=nextX+"px";
+  btnHuman.style.top=nextY+"px";
+  btnDog.style.transform=`scale(${Math.min(1+dodgeCount*0.14,2.35)})`;
+  teaseText.textContent=teaseMessages[Math.min(dodgeCount,teaseMessages.length-1)];
+}
+btnHuman.addEventListener("mouseenter",dodgeHumanButton);
+btnHuman.addEventListener("touchstart",dodgeHumanButton,{passive:false});
+btnHuman.addEventListener("click",dodgeHumanButton);
+
+function spawnEmojiBurst(){
+  const emojis=["🐶","😂","🤣","🐾","✨","💀"],rect=mainCard.getBoundingClientRect();
+  for(let i=0;i<16;i++){
+    setTimeout(()=>{
+      const el=document.createElement("span");
+      el.className="floating-emoji";
+      el.textContent=emojis[i%emojis.length];
+      el.style.left=(rect.left+24+Math.random()*(rect.width-48))+"px";
+      el.style.top=(rect.bottom-50-Math.random()*60)+"px";
+      document.body.appendChild(el);
+      setTimeout(()=>el.remove(),1850);
+    },i*55);
+  }
+}
+
+btnDog.addEventListener("click",()=>{
+  if(btnHuman.classList.contains("escaped"))btnHuman.style.display="none";
+  dodgeStatText.textContent=dodgeCount===0
+    ?"Tự giác nhận ngay từ đầu, ngoan lắm 🐶✨"
+    :`Cố chấp bấm hụt 'Là người' tận ${dodgeCount} lần mới chịu nhận 😂`;
+  screenAsk.classList.remove("active");
+  screenMeme.classList.add("active");
+  spawnEmojiBurst();
+});
+
+btnRetry.addEventListener("click",()=>{
+  dodgeCount=0;
+  btnDog.style.transform="scale(1)";
+  teaseText.textContent=teaseMessages[0];
+  btnHuman.classList.remove("escaped");
+  btnHuman.style.cssText="";
+  actionsRow.appendChild(btnHuman);
+  screenMeme.classList.remove("active");
+  screenAsk.classList.add("active");
+});
+
+function showMemeFallback(){
+  document.getElementById("memeContainer").innerHTML=`
+    <div class="meme-fallback">
+      <div class="meme-fallback-emoji">😮🐶</div>
+      <div class="meme-fallback-caption">Ồ thì ra là như vậy</div>
+    </div>`;
+}
+</script>
+</body>
+</html>
